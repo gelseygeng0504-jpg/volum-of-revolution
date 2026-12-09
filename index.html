@@ -1,0 +1,725 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>咖啡杯的圆盘切片 · Disk method</title><style>
+:root{--bg:#f4f3ed;--paper:#fffdf8;--ink:#183f36;--text:#253d35;--muted:#576b60;--rule:#d5d9cd;--green:#22594f;--warm:#ae502e;--lt:#ebeee4;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft Yahei",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b97345;outline-offset:4px}button:disabled{opacity:.4;cursor:default}button{color:inherit}main,.topinner{width:min(1220px,calc(100% - 72px));margin:auto}.top{border-bottom:1px solid var(--rule);background:#f9f9f3}.topinner{height:51px;display:flex;align-items:center;justify-content:space-between}.ident{font-weight:670;letter-spacing:.055em;display:flex;gap:12px;align-items:center}.mark{width:25px;height:21px;position:relative;display:inline-block}.mark i{position:absolute;border:1.7px solid var(--green);width:7px;height:18px;border-radius:50%;transform:rotate(-17deg);top:2px;background:#fafbf5}.mark i:nth-child(1){left:2px}.mark i:nth-child(2){left:8px}.mark i:nth-child(3){left:14px}.context{font-size:13px;color:var(--muted)}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0 23px}h1,h2,h3,p{margin:0}h1{font:600 clamp(33px,4vw,53px)/1.22 var(--serif);letter-spacing:-.045em;color:var(--ink)}.intro{color:var(--muted);margin-top:9px;font-size:14px}.quiet{display:inline-flex;gap:7px;align-items:center;justify-content:center;border:1px solid #bec8b8;background:transparent;padding:8px 15px;border-radius:26px;font-size:13px;white-space:nowrap}.quiet:hover,.icon:hover{background:#e9ede2}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(315px,1fr);gap:18px}.card{border:1px solid var(--rule);background:var(--paper);border-radius:17px;overflow:hidden}.head{padding:18px 23px 0;display:flex;align-items:center;justify-content:space-between;gap:9px}h2{font-weight:670;letter-spacing:-.035em;font-size:20px;color:var(--ink)}.head .small,.small{font-size:12px;color:var(--muted)}.head .tag{font:italic 16px var(--serif);color:var(--muted)}.viewer{position:relative;margin:12px 12px 0;border-radius:9px;background-color:#f1f3e9;background-image:radial-gradient(#bdc8b555 .9px,transparent .9px);background-size:17px 17px}#cup{width:100%;height:clamp(250px,29vw,355px);display:block;touch-action:pan-y;cursor:grab}#cup.drag{cursor:grabbing}.v-ui{position:absolute;left:13px;top:11px;display:flex;gap:10px;align-items:center;pointer-events:none;font-size:11px;color:#455b4f}.swatch{width:9px;height:9px;display:inline-block;background:#bf6848;border-radius:50%;margin-right:4px}.viewBox{margin:0 20px;padding:9px 0 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px}.mini{background:none;border:0;cursor:pointer;color:var(--green);font-weight:560;white-space:nowrap}.controls{border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:14px 24px 18px}.control label,.sliceLabel{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600}.control output,.sliceLabel output{font-variant-numeric:tabular-nums;color:var(--green);font-size:15px}input[type=range]{width:100%;accent-color:var(--green);cursor:pointer;display:block;height:22px;margin:6px 0 0}.slice input{accent-color:var(--warm)}.selector{display:flex;gap:6px;align-items:center}.icon{width:29px;height:29px;display:grid;place-items:center;line-height:1;border:1px solid var(--rule);border-radius:50%;background:var(--paper);font-size:19px}.right .head{padding-bottom:0}.slice{padding:11px 23px 0}.sliceLabel{color:var(--warm)}.sliceLabel output{color:var(--warm)}#profile{width:calc(100% - 30px);height:148px;display:block;margin:7px 15px 0}.bandInterval{font-size:12px;text-align:center;color:var(--muted);margin:-1px 12px 3px;font-variant-numeric:tabular-nums}.measures{margin:7px 23px 12px;display:grid;gap:0}.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #e2e6db;padding:6px 0}.row dt{font-size:13px}.row dd{margin:0;font-family:var(--serif);font-size:19px;font-variant-numeric:tabular-nums}.unit{font:12px system-ui;color:var(--muted)}.vol{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f6ebe3;border-radius:9px;margin:0 17px 15px;padding:10px 13px;color:#893d24}.vol small{display:block;font:italic 15px var(--serif)}.vol strong{font:600 26px var(--serif);white-space:nowrap}.vol strong .unit{color:#893d24}.summary{margin:18px 0 28px;background:#183e35;color:#edf4e8;display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:20px;padding:22px 28px;border-radius:15px;align-items:center}.summary h2{color:inherit;font-weight:610;font-size:21px}.sumswitch{border:1px solid #8da99b;background:#305548;color:#f5f7e9;border-radius:28px;padding:6px 13px;margin-top:10px;font-size:13px}.sumswitch:hover{background:#446857}.summary .num{font:normal clamp(28px,3.2vw,40px)/1.14 var(--serif);font-variant-numeric:tabular-nums}.sumLabel{font-size:12px;color:#c6d9c9;margin-bottom:4px}.summary .unit{color:#d2e3d6}.summary .error{font-size:12px;color:#dae5d9;margin-top:2px}.progress{height:4px;border-radius:4px;background:#537267;overflow:hidden;width:min(210px,100%);margin-top:6px}.progress i{background:#f1bb86;display:block;height:100%;width:0}.detail{color:var(--muted);font-size:13px;margin-top:9px}.dialog{width:min(740px,calc(100% - 28px));border:1px solid var(--rule);border-radius:16px;background:var(--paper);color:var(--text);padding:0;max-height:88vh}.dialog::backdrop{background:#1a332bd9}.dialog header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--rule)}.modalbody{padding:19px 24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:21px;align-items:center}.modalbody img{width:100%;height:auto}.modalbody h3{font-size:15px;margin-bottom:6px}.modalbody p+p{margin-top:9px}.math{font-family:var(--serif);font-size:17px}.modelDetails{margin:0 0 25px}.modelDetails summary{cursor:pointer;color:var(--green);font-weight:600;display:list-item}.modelDetails .text{max-width:890px;color:var(--muted);padding:8px 0}.text p+p{margin-top:8px}math{font-size:1.08em}sup,sub{line-height:0}
+@media(max-width:830px){main,.topinner{width:calc(100% - 36px)}.layout{grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr)}.controls{padding:14px 15px;gap:16px}.head{padding:14px 16px 0}#cup{height:305px}.measures{margin-left:16px;margin-right:16px}.slice{padding-left:16px;padding-right:16px}.viewBox{margin:0 14px}}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.hero{padding:23px 0 18px;align-items:flex-start;flex-wrap:wrap;gap:12px}.hero .quiet{padding:5px 12px}.intro{font-size:13px}.viewBox{font-size:11px}.summary{grid-template-columns:1fr 1fr;padding:17px;gap:14px}.sumAction{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.sumswitch{margin:0}.modalbody{grid-template-columns:1fr}.modalbody img{max-height:210px;object-fit:contain}#cup{height:270px}#profile{height:170px}.head .tag{font-size:14px}.modalbody p{font-size:14px}.summary .num{font-size:29px}}
+@media(max-width:360px){main,.topinner{width:calc(100% - 22px)}.context{font-size:11px}.controls{gap:12px}.vol strong{font-size:23px}.summary{padding:13px}}
+.modes{display:flex;gap:2px;padding:3px;border-radius:24px;background:#e9ede3}.modes button{border:0;background:transparent;border-radius:21px;padding:4px 11px;font-size:12px;line-height:1.5}.modes button[aria-pressed=true]{background:#2b584a;color:white}#cup:focus-visible{outline:2px solid #a75834;outline-offset:-3px}.sweepStrip{display:flex;align-items:center;gap:11px;min-height:44px;margin:8px 18px 0;padding:0}.spinButton{border:1px solid #295849;border-radius:24px;background:#285747;color:#fffdf6;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;padding:7px 13px}.spinButton:hover{background:#184637}#sweepNote{color:#426557;font-size:13px;line-height:1.45}.crossSection{display:flex;align-items:center;gap:13px;background:#f7f0e7;border-radius:8px;padding:0 10px;margin:9px 18px 0}.crossSection canvas{height:66px;width:66px;flex:none}.sectorLabel{font-size:12px;color:#75472d}.sectorNumber{display:block;font-size:12px;color:#875036}.sectorNumber strong{font:600 22px Georgia,serif;color:#9c4d2d;font-variant-numeric:tabular-nums}.modes button{white-space:nowrap}.head h2{white-space:nowrap}[hidden]{display:none!important}#rotationStrip .mini{margin-left:auto}.viewer canvas:focus-visible{outline:2px solid #985831}.control input{min-width:0}@media(max-width:830px) and (min-width:681px){.head{flex-wrap:wrap}.modes button{font-size:11px;padding:4px 8px}}@media(max-width:450px){.modes button{font-size:11px;padding:5px 7px}.head{gap:5px}.sweepStrip{flex-wrap:wrap;gap:6px 9px}.sweepStrip #sweepNote{flex:1;min-width:150px;font-size:12px}.sweepStrip .mini{font-size:11px}.viewBox{padding-top:6px}.crossSection{margin-left:16px;margin-right:16px}}
+.crossSection{display:grid;grid-template-columns:60px repeat(2,minmax(0,1fr));column-gap:10px;padding:4px 10px}.crossSection canvas{justify-self:center}.sectorNumber,.sectorLabel{white-space:nowrap}.sectorLabel{display:block}.sectorNumber strong{font-variant-numeric:tabular-nums}
+@media(max-width:960px) and (min-width:681px){.crossSection{grid-template-columns:40px repeat(2,minmax(0,1fr));column-gap:5px}.crossSection canvas{height:46px;width:46px}.sectorNumber strong{font-size:18px}.sectorLabel{font-size:11px}}
+@media(max-width:380px){.crossSection{grid-template-columns:42px repeat(2,minmax(0,1fr));gap:6px}.crossSection canvas{height:48px;width:48px}.sectorNumber strong{font-size:18px}.sectorLabel{font-size:11px}}
+</style></head><body>
+<div class="top"><div class="topinner"><div class="ident"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>几何实验室</div><div class="context">IB 数学 AA SL · 微积分</div></div></div>
+<main><header class="hero"><div><h1>咖啡杯的圆盘切片</h1><p class="intro">沿 x 轴把杯形分成等宽小段，选一段，看它怎样绕轴转成有厚度的圆盘。</p></div><button type="button" class="quiet" id="openModel">杯形模型 <span aria-hidden="true">↗</span></button></header>
+<div class="layout"><section class="card"><div class="head"><h2 id="sceneTitle">切块与旋转</h2><div class="modes" role="group" aria-label="显示模式"><button id="sweepMode" type="button" aria-pressed="true">二维 → 三维</button><button id="stackMode" type="button" aria-pressed="false">整杯切片</button><button id="diskMode" type="button" aria-pressed="false">单片放大</button></div></div><div class="viewer"><div class="v-ui"><span><i class="swatch"></i><span id="colorKey">选中的小矩形</span></span></div><canvas tabindex="0" id="cup" aria-label="咖啡杯的三维圆盘模型。下方可调节切片数和间距，右侧控件可选中圆盘。"></canvas></div>
+<div class="sweepStrip" id="rotationStrip"><button id="spin" type="button" class="spinButton">▶ 播放旋转</button><span id="sweepNote"></span><button id="toStack" class="mini" type="button" hidden>看圆盘切片 →</button></div><div class="viewBox"><span id="viewNote">点击选片 · 左右拖动转视角</span><button id="resetView" class="mini" type="button">复位视角</button></div>
+<div class="controls"><div class="control"><label for="n">切片数 <output id="nVal"></output></label><input type="range" id="n" min="1" max="64" value="12"></div><div class="control" id="angleControl"><label for="theta">绕轴旋转 <output id="thetaVal">0°</output></label><input id="theta" type="range" min="0" max="360" step="1" value="0"></div><div class="control" id="gapControl" hidden><label for="gap">圆盘间距 <output id="gapVal"></output></label><input type="range" id="gap" min="0" max="100" value="44"></div></div></section>
+<section class="card right"><div class="head"><h2>观察一片</h2><div class="selector"><button id="previous" class="icon" type="button" aria-label="上一片">‹</button><button id="next" class="icon" type="button" aria-label="下一片">›</button></div></div>
+<div class="slice"><label class="sliceLabel" for="sel">选择切片 <output id="sliceVal"></output></label><input type="range" id="sel" min="1" max="12" value="5"></div><canvas id="profile" aria-label="杯身轴向剖面，橙色矩形表示所选薄圆盘的剖面"></canvas><div class="bandInterval" id="spanInfo"></div>
+<div class="crossSection" id="sectorCard"><canvas id="endView" width="66" height="66" aria-label="沿旋转轴正视所选截面，观察半径扫过的扇形"></canvas><div><span class="sectorLabel">端面扫过的面积</span><span class="sectorNumber"><strong id="sectorArea">0.000</strong> cm²</span></div><div><span class="sectorLabel">切块扫过的体积</span><span class="sectorNumber"><strong id="sweptVolume">0.000</strong> cm³</span></div></div><dl class="measures"><div class="row"><dt>中点半径 <i>r = f(xᵢ)</i></dt><dd><span id="rVal"></span> <span class="unit">cm</span></dd></div><div class="row"><dt>沿轴厚度 <i>Δx</i></dt><dd><span id="dxVal"></span> <span class="unit">cm</span></dd></div><div class="row"><dt>完整圆形截面积 <i>A = πr²</i></dt><dd><span id="aVal"></span> <span class="unit">cm²</span></dd></div></dl>
+<div class="vol"><div>转满一周 · 这一片的近似体积<small>ΔV ≈ A · Δx</small></div><strong><span id="sliceVol"></span> <span class="unit">cm³</span></strong></div></section></div>
+<section class="summary"><div class="sumAction"><h2>从圆盘到整杯</h2><button class="sumswitch" type="button" id="play">▶ 逐片累加</button></div><div><div class="sumLabel" id="sumLabel"></div><span id="sumVal" class="num"></span> <span class="unit">cm³</span><div class="progress" id="bar" hidden><i></i></div></div><div><div class="sumLabel">模型的积分体积</div><span id="integral" class="num"></span> <span class="unit">cm³</span><div class="error" id="error"></div></div></section>
+<details class="modelDetails"><summary>这些数值怎样算出来？</summary><div class="text"><p>将 0 到 8 cm 等分为 <i>n</i> 段，每一片厚 <i>Δx = 8/n</i>。在第 <i>i</i> 段取中点 <i>xᵢ</i>，用高为 <i>f(xᵢ)</i>、宽为 <i>Δx</i> 的矩形近似曲线下的这一条带。矩形绕轴旋转一周得到圆柱薄片，它的体积是 <i>π[f(xᵢ)]²Δx</i>。</p><p class="math"><math display="inline" aria-label="从 i 等于一到 n 的圆盘体积求和，在 n 趋于无穷大时趋于体积积分"><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>π</mi><msup><mrow><mo>[</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup><mi>Δx</mi><mover><mo>⟶</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></mover><msubsup><mo>∫</mo><mn>0</mn><mn>8</mn></msubsup><mi>π</mi><msup><mrow><mo>[</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup><mspace width="0.15em"></mspace><mi>dx</mi></mrow></math></p><p>右侧剖面图的横纵轴分别缩放，数值以标注的厘米为准。每片内的杯壁半径会变，用中点半径只能近似这一层。增大切片数，圆盘和会趋近模型积分值。拉开圆盘只改变显示间距，每片的实际厚度与体积保持不变。</p></div></details>
+</main><dialog id="model" class="dialog" aria-labelledby="modelTitle"><header><h2 id="modelTitle">杯形模型</h2><button id="closeModel" class="icon" type="button" aria-label="关闭">×</button></header><div class="modalbody" style="display:block"><div><h3>杯形的半径函数</h3><p class="math">f(x) = 2.6 + 0.28x − 0.008x²</p><p>这个教学示例采用长 8 cm 的理想杯形。<i>x</i> 是沿杯子中心轴的距离，范围为 0 ≤ x ≤ 8；<i>f(x)</i> 是该处的半径，单位均为 cm。</p><p class="detail">将这条轮廓与中心轴之间的区域绕轴旋转一周，就得到演示中的立体。改变切片数，可比较圆盘近似与积分给出的体积。</p></div></div></dialog>
+<script>
+const LENGTH=8;
+const coeff=[2.6,0.28,-0.008];
+function radius(x){return coeff.reduceRight((v,c)=>v*x+c,0)}
+(() => {
+  const attached = new WeakMap();
+  const fullTurn = Math.PI * 2;
+  const length = LENGTH;
+  const radiusAt = radius;
+  const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
+  const valueOr = (n, fallback) => n != null && Number.isFinite(Number(n)) ? Number(n) : fallback;
+
+  globalThis.drawCup = function drawCup(canvas, options = {}, onPick) {
+    attached.get(canvas)?.();
+    const bounds = canvas.getBoundingClientRect();
+    const width = Math.max(1, canvas.clientWidth || bounds.width);
+    const height = Math.max(1, canvas.clientHeight || bounds.height);
+    const dpr = Math.min(3, globalThis.devicePixelRatio || 1);
+    const rw = Math.round(width * dpr), rh = Math.round(height * dpr);
+    if (canvas.width !== rw) canvas.width = rw;
+    if (canvas.height !== rh) canvas.height = rh;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(rw / width, 0, 0, rh / height, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    const n = clamp(Math.round(valueOr(options.n, 12)), 1, 640);
+    const index = clamp(Math.round(valueOr(options.index, Math.floor(n / 2))), 0, n - 1);
+    const gap = clamp(valueOr(options.gap, 0), 0, 1);
+    const yaw = clamp(valueOr(options.angle, 21), -78, 78) * Math.PI / 180;
+    const co = Math.cos(yaw), si = Math.sin(yaw), foreshorten = Math.abs(si);
+    const gapSize = n > 1 ? 23 * gap / (n - 1) : 0;
+    const dx = length / n;
+    const tilt = -0.083;
+    const ct = Math.cos(tilt), st = Math.sin(tilt);
+    const toTilt = (u, v) => ({ x: u * ct - v * st, y: u * st + v * ct });
+    const expanded = length + (n - 1) * gapSize;
+    const axial = x => (x - expanded / 2) * co;
+    const allSlices = Array.from({ length: n }, (_, i) => {
+      const x0 = i * (dx + gapSize), x1 = x0 + dx, r = radiusAt((i + 0.5) * dx);
+      return { i, a: axial(x0), b: axial(x1), r, rx: r * foreshorten };
+    });
+
+    const slices = options.single ? [allSlices[index]] : allSlices;
+    // Bounds include the tilted end ellipses, the continuous profile, and the axis tips.
+    let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
+    function extend(x, y, ex = 0, ey = 0) {
+      xmin = Math.min(xmin, x - ex); xmax = Math.max(xmax, x + ex);
+      ymin = Math.min(ymin, y - ey); ymax = Math.max(ymax, y + ey);
+    }
+    for (const s of slices) {
+      const ex = Math.hypot(s.rx * ct, s.r * st), ey = Math.hypot(s.rx * st, s.r * ct);
+      for (const u of [s.a, s.b]) {
+        const p = toTilt(u, 0); extend(p.x, p.y, ex, ey);
+      }
+    }
+    const profilePoints = [];
+    if (options.showProfile) {
+      for (let j = 0; j <= 180; j++) {
+        const fraction = j / 180;
+        const u = axial(expanded * fraction), r = radiusAt(length * fraction);
+        profilePoints.push([u, r]);
+        for (const v of [-r, r]) {
+          const p = toTilt(u, v); extend(p.x, p.y);
+        }
+      }
+    }
+    const pad = Math.min(32, Math.max(9, Math.min(width, height) * 0.085));
+    const scale = Math.max(0.001, Math.min((width - 2 * pad) / (xmax - xmin),
+                                           (height - 2 * pad) / (ymax - ymin)));
+    const ox = width / 2 - (xmin + xmax) * scale / 2;
+    const oy = height / 2 - (ymin + ymax) * scale / 2;
+    function toScreen(u, v) {
+      const p = toTilt(u, v); return { x: ox + p.x * scale, y: oy + p.y * scale };
+    }
+
+    // A common coordinate system for painting and picking keeps hit regions aligned at every DPR.
+    ctx.save();
+    ctx.translate(ox, oy); ctx.scale(scale, scale); ctx.rotate(tilt);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    const strokePx = px => px / scale;
+    const paintOrder = si >= 0 ? slices.slice() : slices.slice().reverse();
+    const capPath = (u, rx, r) => {
+      const path = new Path2D();
+      path.ellipse(u, 0, Math.max(0.00001, rx), r, 0, 0, fullTurn);
+      return path;
+    };
+    function bodyPath(s) {
+      const path = new Path2D();
+      const rx = Math.max(0.00001, s.rx);
+      path.moveTo(s.a, -s.r); path.lineTo(s.b, -s.r);
+      path.ellipse(s.b, 0, rx, s.r, 0, -Math.PI / 2, Math.PI / 2);
+      path.lineTo(s.a, s.r);
+      path.ellipse(s.a, 0, rx, s.r, 0, Math.PI / 2, Math.PI * 1.5);
+      path.closePath(); return path;
+    }
+    for (const s of paintOrder) {
+      const active = s.i === index;
+      const u = si >= 0 ? s.b : s.a;
+      const future=options.progress!=null && s.i>options.progress;
+      const outline = future ? "#aebcaf" : active ? "#883e2c" : "#426f66";
+      const body = bodyPath(s);
+      const shade = ctx.createLinearGradient(0, -s.r, 0, s.r);
+      const tones = active
+        ? ["#e8aa81", "#efb896", "#d98d67", "#b76549", "#a2543f"]
+        : future ? ["#e3e9df","#edf0e7","#d8e1d5","#cdd7c8","#b6c4b8"] : ["#a9cabe", "#c8dfd3", "#8bb2a4", "#689387", "#507c73"];
+      [0, 0.12, 0.49, 0.86, 1].forEach((p, i) => shade.addColorStop(p, tones[i]));
+      ctx.fillStyle = shade; ctx.fill(body);
+      ctx.lineWidth = strokePx(active ? 1.3 : n >= 48 ? 0.45 : 0.8);
+      ctx.strokeStyle = outline; ctx.stroke(body);
+      if (s.rx * scale > 0.1) {
+        const face = capPath(u, s.rx, s.r);
+        const cap = ctx.createLinearGradient(u - s.rx, -s.r, u + s.rx, s.r);
+        cap.addColorStop(0, active ? "#ffdcc0" : future ? "#f2f2e9" : "#e5efe6");
+        cap.addColorStop(0.5, active ? "#efb48f" : future ? "#e1e8db" : "#b9d4c7");
+        cap.addColorStop(1, active ? "#db8d67" : future ? "#cdd8c8" : "#a4c3b7");
+        ctx.fillStyle = cap; ctx.fill(face);
+        ctx.strokeStyle = outline; ctx.stroke(face);
+        if (active && s.rx * scale > 5) {
+          const centerRadius = Math.min(s.r * 0.075, strokePx(2.3));
+          ctx.beginPath(); ctx.arc(u, 0, centerRadius, 0, fullTurn);
+          ctx.fillStyle = "#8c4833"; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(u, -centerRadius); ctx.lineTo(u, -s.r + strokePx(1.6));
+          ctx.setLineDash([strokePx(3), strokePx(3.4)]);
+          ctx.strokeStyle = "#a05b43"; ctx.lineWidth = strokePx(0.9); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+    }
+    if (options.showProfile) {
+      // Orthographic side profile (the generating curve, not the oblique rim).
+      ctx.lineWidth = strokePx(1.7); ctx.strokeStyle = "#263f3b";
+      ctx.setLineDash([strokePx(4.2), strokePx(3.3)]);
+      ctx.beginPath();
+      profilePoints.forEach(([u, r], j) => j ? ctx.lineTo(u, -r) : ctx.moveTo(u, -r));
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.restore();
+
+    // A cylinder projects to an ellipse swept along an interval. Test nearest cylinders first.
+    function pick(x, y) {
+      const sx = (x - ox) / scale, sy = (y - oy) / scale;
+      const u = sx * ct + sy * st, v = -sx * st + sy * ct;
+      for (let j = paintOrder.length - 1; j >= 0; j--) {
+        const s = paintOrder[j], du = u - clamp(u, s.a, s.b);
+        if (Math.abs(v) <= s.r && (s.rx > 1e-7
+            ? (du / s.rx) ** 2 + (v / s.r) ** 2 <= 1
+            : Math.abs(du) < 0.00001)) return s.i;
+      }
+      return null;
+    }
+    function atEvent(e) {
+      const box = canvas.getBoundingClientRect();
+      return pick((e.clientX - box.left) * width / box.width,
+                  (e.clientY - box.top) * height / box.height);
+    }
+    let start = null;
+    const down = e => { if (e.isPrimary !== false) start = { x: e.clientX, y: e.clientY, id: e.pointerId }; };
+    const up = e => {
+      if (!start || start.id !== e.pointerId) return;
+      const moved = Math.hypot(e.clientX - start.x, e.clientY - start.y);
+      start = null;
+      if (moved < 7) {
+        const choice = atEvent(e); if (choice !== null) onPick(choice, e);
+      }
+    };
+    const cancel = () => { start = null; };
+    function destroy() {
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", cancel);
+      if (attached.get(canvas) === destroy) attached.delete(canvas);
+    }
+    if (typeof onPick === "function") {
+      canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointerup", up);
+      canvas.addEventListener("pointercancel", cancel); attached.set(canvas, destroy);
+    }
+    return { pick, atEvent, destroy, centers: slices.map(s => toScreen((s.a + s.b) / 2, 0)) };
+  };
+})();
+
+function drawProfile(canvas, { n, index }) {
+  const bounds = canvas.getBoundingClientRect();
+  const width = bounds.width || canvas.clientWidth;
+  const height = bounds.height || canvas.clientHeight;
+  if (!width || !height) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  const pixelWidth = Math.round(width * dpr);
+  const pixelHeight = Math.round(height * dpr);
+  if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+  if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.save();
+  ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+
+  const paper = "#fffdf8";
+  const teal = "#22594f";
+  const selected = "#bd582f";
+  const ink = "#52645e";
+  const muted = "#a4afa7";
+  const L = LENGTH;
+
+  const count = Number.isFinite(n) ? Math.max(1, Math.floor(n)) : 1;
+  const active = Number.isFinite(index) ? Math.max(0, Math.min(count - 1, Math.floor(index))) : 0;
+  const dx = L / count;
+  const x0 = active * dx;
+  const x1 = (active + 1) * dx;
+  const xi = (x0 + x1) / 2;
+  const ri = radius(xi);
+  const left = width < 360 ? 23 : 33;
+  const right = width - (width < 360 ? 25 : 37);
+  const top = 10;
+  const bottom = height - 25;
+  const axisY = (top + bottom) / 2;
+  const toX = (x) => left + x / L * (right - left);
+  const toY = (r) => axisY - r / 5.2 * (axisY - top);
+
+  function line(xa, ya, xb, yb, color, weight = 1) {
+    ctx.beginPath();
+    ctx.moveTo(xa, ya);
+    ctx.lineTo(xb, yb);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = weight;
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, width, height);
+  ctx.lineJoin = "round";
+  const steps = Math.max(100, Math.ceil(right - left));
+  ctx.beginPath();
+  for (let j = 0; j <= steps; j++) {
+    const x = L * j / steps;
+    if (j === 0) ctx.moveTo(toX(x), toY(radius(x)));
+    else ctx.lineTo(toX(x), toY(radius(x)));
+  }
+  for (let j = steps; j >= 0; j--) {
+    const x = L * j / steps;
+    ctx.lineTo(toX(x), toY(-radius(x)));
+  }
+  ctx.closePath();
+  ctx.fillStyle = "#eaf1ea";
+  ctx.fill();
+  ctx.strokeStyle = teal;
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  // Interior boundaries show where the true profile is cut. Only the
+  // selected slab uses the constant midpoint radius.
+  if ((right - left) / count >= 5) {
+    for (let j = 1; j < count; j++) {
+      const x = j * dx;
+      line(toX(x), toY(radius(x)), toX(x), toY(-radius(x)), "#c9d8cf");
+    }
+  }
+  ctx.fillStyle = "rgba(189,88,47,0.15)";
+  ctx.fillRect(toX(x0), toY(ri), toX(x1) - toX(x0), toY(-ri) - toY(ri));
+  ctx.strokeStyle = selected;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(toX(x0), toY(ri), toX(x1) - toX(x0), toY(-ri) - toY(ri));
+
+  line(left - 8, axisY, right + 9, axisY, muted);
+  line(right + 9, axisY, right + 5, axisY - 2.7, muted);
+  line(right + 9, axisY, right + 5, axisY + 2.7, muted);
+  const px = toX(xi);
+  line(px, axisY, px, toY(ri), selected, 1.9);
+  for (const y of [axisY, toY(ri)]) {
+    ctx.beginPath();
+    ctx.arc(px, y, 2.5, 0, 2 * Math.PI);
+    ctx.fillStyle = selected;
+    ctx.fill();
+  }
+
+  const labelRight = px < (left + right) / 2;
+  const labelX = px + (labelRight ? 6 : -6);
+  ctx.textAlign = labelRight ? "left" : "right";
+  ctx.textBaseline = "middle";
+  ctx.font = 'italic 13px Georgia, "Times New Roman", serif';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = paper;
+  ctx.fillStyle = selected;
+  for (const [label, labelY] of [["r", (axisY + toY(ri)) / 2], ["xᵢ", axisY + 10]]) {
+    ctx.strokeText(label, labelX, labelY);
+    ctx.fillText(label, labelX, labelY);
+  }
+  ctx.font = '11px system-ui, sans-serif';
+  ctx.fillStyle = ink;
+  ctx.textAlign = "left";
+  ctx.fillText("0", left, height - 11);
+  ctx.textAlign = "right";
+  ctx.fillText("8", right, height - 11);
+  ctx.textAlign = "center";
+  ctx.fillText("x (cm)", (left + right) / 2, height - 11);
+  ctx.restore();
+}
+
+const el = id => document.getElementById(id);
+const defaultAngle = 22;
+const state = {n:12, index:4, gap:.44, angle:defaultAngle, single:false};
+let scene, timer=0, animation='idle', renderRequest=0, drag=null;
+
+(() => {
+  const tau = Math.PI * 2;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const number = (x, fallback) => x != null && Number.isFinite(+x) ? +x : fallback;
+
+  globalThis.drawSweep = function drawSweep(canvas, options = {}) {
+    const box = canvas.getBoundingClientRect();
+    const w = Math.max(1, canvas.clientWidth || box.width);
+    const h = Math.max(1, canvas.clientHeight || box.height);
+    const dpr = Math.min(3, globalThis.devicePixelRatio || 1);
+    const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+    if (canvas.width !== bw) canvas.width = bw;
+    if (canvas.height !== bh) canvas.height = bh;
+    const c = canvas.getContext("2d");
+    c.setTransform(bw / w, 0, 0, bh / h, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    const n = clamp(Math.round(number(options.n, 12)), 1, 640);
+    const index = clamp(Math.round(number(options.index, n / 2)), 0, n - 1);
+    const sweep = clamp(number(options.theta, 0), 0, 360) * Math.PI / 180;
+    const yaw = clamp(number(options.angle, 22), -78, 78) * Math.PI / 180;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const tilt = -0.072, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const dx = LENGTH / n;
+    const lo = index * dx, hi = (index + 1) * dx;
+    const selectedX = (lo + hi) / 2;
+    const selectedR = radius(selectedX);
+    const atStart = sweep < 1e-7, full = tau - sweep < 1e-7;
+    const pts = Array.from({length: 65}, (_, j) => {
+      const x = j * LENGTH / 64; return {x, r: radius(x)};
+    });
+    // At +x viewing toward the origin, +y is up and -z is to the right.
+    // Thus a positive angle appears clockwise, beginning at twelve o'clock.
+    function project(x, r, a) {
+      const u = (x - LENGTH / 2) * cy + r * sy * Math.sin(a);
+      const v = -r * Math.cos(a);
+      return [u * ct - v * st, u * st + v * ct];
+    }
+    // Compute the full rotated envelope, even at zero degrees, to hold the camera still.
+    let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+    function include(x, y, ex = 0, ey = 0) {
+      left = Math.min(left, x - ex); right = Math.max(right, x + ex);
+      top = Math.min(top, y - ey); bottom = Math.max(bottom, y + ey);
+    }
+    const kx = Math.hypot(ct * sy, st), ky = Math.hypot(st * sy, ct);
+    pts.forEach(({x,r}) => { const [u,v] = project(x, 0, 0); include(u,v,r*kx,r*ky); });
+    const lens = Math.abs(sy / cy);
+    const axisStart = Math.min(...pts.map(({x,r}) => x-r*lens)) - 0.42/cy;
+    const axisEnd = Math.max(...pts.map(({x,r}) => x+r*lens)) + 0.48/cy;
+    include(...project(axisStart, 0, 0)); include(...project(axisEnd, 0, 0));
+    const pad = clamp(Math.min(w,h) * 0.085, 12, 29);
+    const s = Math.max(0.001, Math.min((w-2*pad)/(right-left), (h-2*pad)/(bottom-top)));
+    const ox = (w - (left+right)*s)/2, oy = (h - (top+bottom)*s)/2;
+    function screen(x,r,a) {
+      const [u,v] = project(x,r,a); return [ox+s*u,oy+s*v];
+    }
+    const meridian = a => pts.map(({x,r}) => screen(x,r,a));
+    function ring(x,r,a,b) {
+      const count = Math.max(2, Math.ceil(Math.abs(b-a)*22));
+      return Array.from({length: count+1}, (_,j)=> screen(x,r,a+(b-a)*j/count));
+    }
+    function line(points,color,weight=1,dash=[]) {
+      c.beginPath(); c.moveTo(...points[0]);
+      for (let i=1;i<points.length;i++) c.lineTo(...points[i]);
+      c.strokeStyle=color; c.lineWidth=weight; c.setLineDash(dash); c.stroke(); c.setLineDash([]);
+    }
+    function fill(points,color) {
+      c.beginPath(); c.moveTo(...points[0]);
+      for (let i=1;i<points.length;i++) c.lineTo(...points[i]);
+      c.closePath(); c.fillStyle=color; c.fill();
+    }
+    const A = x => screen(x,0,0);
+    const plane = a => [A(0), ...meridian(a), A(LENGTH)];
+    const extent = [A(axisStart), A(axisEnd)];
+    c.save(); c.lineJoin="round"; c.lineCap="round";
+    line(extent,"#72877c",1.1,[4,4]);
+    const [tipX,tipY]=extent[1];
+    const arrowBackX=tipX-5*ct, arrowBackY=tipY-5*st;
+    line([[arrowBackX-2*st,arrowBackY+2*ct],[tipX,tipY],
+          [arrowBackX+2*st,arrowBackY-2*ct]],"#72877c",1.1);
+    c.font="italic 12px Georgia, serif"; c.fillStyle="#5c7267";
+    c.fillText("x", Math.min(w-9,tipX+2), tipY+12);
+
+    // The fixed plane is the original region between the axis and the radius function.
+    fill(plane(0), atStart ? "rgba(134,185,161,.56)" : "rgba(117,162,140,.10)");
+    if (!atStart) {
+      // Azimuthal strips follow the whole original meridian. Draw distant strips first.
+      const steps = Math.max(1,Math.ceil(sweep/(Math.PI/36)));
+      const lines = Array.from({length:steps+1},(_,j)=>meridian(sweep*j/steps));
+      const strips = Array.from({length:steps},(_,j)=>({j, a:sweep*(j+.5)/steps}));
+      strips.sort((a,b)=>Math.sin(b.a)-Math.sin(a.a));
+      for (const {j,a} of strips) {
+        const front = (1-Math.sin(a))/2;
+        const lit = (1+Math.cos(a-.38))/2;
+        const red = Math.round(63 + 63*lit), green=Math.round(128+49*lit);
+        const blue=Math.round(110+35*lit);
+        fill([...lines[j],...lines[j+1].slice().reverse()],
+             "rgba("+red+","+green+","+blue+","+(0.17+0.28*front)+")");
+      }
+      for (const x of [0,LENGTH]) {
+        const arc = ring(x,radius(x),0,sweep);
+        fill([A(x),...arc], x===LENGTH ? "rgba(109,164,144,.16)" : "rgba(115,156,138,.10)");
+        line(arc,"rgba(56,111,95,.70)",1.15);
+      }
+      // A few unlabelled traces give the transparent film depth without depicting disks.
+      const spacing = Math.PI/3;
+      for (let a=spacing; a<sweep-0.03; a+=spacing) {
+        line(meridian(a),Math.sin(a)>0 ? "rgba(63,111,94,.20)" : "rgba(49,102,89,.33)",.85);
+      }
+      if (full) {
+        line(meridian(Math.PI),"rgba(42,96,80,.72)",1.25);
+      } else {
+        fill(plane(sweep),"rgba(118,176,153,.17)");
+        for (const x of [0,LENGTH]) line([A(x),screen(x,radius(x),sweep)],"rgba(48,113,92,.60)",1.05);
+      }
+    }
+    line(meridian(0), atStart ? "#34795f" : "rgba(49,103,84,.58)", atStart?2.2:1.3);
+    if (atStart) {
+      for (const x of [0,LENGTH]) line([A(x),screen(x,radius(x),0)],"#69927e",1.15);
+      line([A(0),A(LENGTH)],"#547b65",1.2);
+    } else if (!full) {
+      line(meridian(sweep),"#327e65",1.95);
+    }
+
+    // Each green cut follows the original curved profile. The orange block uses
+    // the midpoint radius throughout this interval, as in the midpoint sum.
+    const pxWidth = s * cy * dx;
+    const density = clamp(pxWidth / 14, .23, 1);
+    for (let j=1; j<n; j++) {
+      const x = j * dx, r = radius(x);
+      if (atStart) {
+        line([A(x),screen(x,r,0)], "rgba(47,100,79,"+(.38+.36*density)+")", .65+.55*density);
+      } else {
+        const far = Math.min(sweep, Math.PI);
+        line(ring(x,r,0,far), "rgba(53,101,80,"+(.08+.24*density)+")", .55+.53*density);
+        if (sweep > Math.PI) {
+          line(ring(x,r,Math.PI,sweep), "rgba(53,101,80,"+(.16+.44*density)+")", .58+.57*density);
+        }
+        if (!full) line([A(x),screen(x,r,sweep)], "rgba(44,91,68,"+(.15+.33*density)+")", .65+.40*density);
+      }
+    }
+    const ends = [lo, hi];
+    const cutFace = (x) => [A(x),...ring(x,selectedR,0,sweep)];
+    const panel = a => [A(lo),screen(lo,selectedR,a),screen(hi,selectedR,a),A(hi)];
+    const edge = (x,a) => screen(x,selectedR,a);
+    const frontX = sy >= 0 ? hi : lo, backX = sy >= 0 ? lo : hi;
+    if (atStart) {
+      const rectangle=panel(0);
+      fill(rectangle, "rgba(236,153,85,.81)");
+      line([...rectangle,rectangle[0]], "#9f4a27", 1.65);
+      // The original curve crosses the top edge exactly at the midpoint sample.
+      const subcurve = Array.from({length:25},(_,j)=>{
+        const x = lo + dx*j/24; return screen(x,radius(x),0);
+      });
+      line(subcurve,"#326e54",2.1);
+    } else {
+      // Back cap, curved rim, radial faces and near cap emphasize finite thickness.
+      fill(cutFace(backX),"rgba(209,117,65,.32)");
+      line(ring(backX,selectedR,0,sweep),"rgba(149,73,43,.78)",1.2,[3,2]);
+      const segments = Math.max(2,Math.ceil(sweep/(Math.PI/28)));
+      for(let j=0;j<segments;j++){
+        const a=sweep*j/segments, b=sweep*(j+1)/segments;
+        const side=[edge(lo,a),edge(hi,a),edge(hi,b),edge(lo,b)];
+        const opacity=.38+.4*(1-Math.sin((a+b)/2))/2;
+        fill(side,"rgba(196,100,48,"+opacity+")");
+      }
+      if (!full) {
+        fill(panel(0),"rgba(226,147,82,.33)");
+        fill(panel(sweep),"rgba(241,166,95,.65)");
+        line([edge(lo,sweep),edge(hi,sweep)],"#8b4327",1.9);
+        for (const x of ends) {
+          line([A(x),edge(x,sweep)],"#aa592f",1.2);
+          line([A(x),edge(x,0)],"rgba(135,76,46,.70)",1,[3,2]);
+        }
+        line([A(lo),A(hi)],"#aa592f",1.4);
+      }
+      fill(cutFace(frontX),"rgba(239,161,107,.58)");
+      line(ring(frontX,selectedR,0,sweep),"#a3512c",1.85);
+      if (!full) {
+        line([edge(frontX,0),A(frontX),edge(frontX,sweep)],"#a3512c",1.35);
+      }
+      // Top and bottom edges remain visible when the camera is side-on.
+      line([edge(lo,0),edge(hi,0)],"#935037",1.55);
+      if (sweep>=Math.PI) line([edge(lo,Math.PI),edge(hi,Math.PI)],"#995231",1.45);
+    }
+    const center=A(selectedX), cursor=edge(selectedX,sweep);
+    line([center,cursor],"#803916",1.75,[4,2.5]);
+    for (const point of [center,cursor]) {
+      c.beginPath(); c.arc(...point,2.65,0,tau); c.fillStyle="#a04c26"; c.fill();
+      c.strokeStyle="#fff7e9"; c.lineWidth=.9; c.stroke();
+    }
+
+    // Offset a thickness bracket from the lower edge so it is legible even
+    // on a narrow slice. Outside arrowheads avoid collisions at large n.
+    const labelAngle = Math.min(sweep,Math.PI);
+    const useAxis = labelAngle<=Math.PI/2;
+    const base = ends.map(x=>useAxis ? A(x) : edge(x,labelAngle));
+    const off = 11;
+    const dim = base.map(([x,y])=>[x-st*off,y+ct*off]);
+    const normal = [-st,ct], along=[ct,st];
+    const plus = (point,dir,d) => [point[0]+dir[0]*d,point[1]+dir[1]*d];
+    const ink="#814521";
+    for(let j=0;j<2;j++) line([plus(base[j],normal,2),plus(dim[j],normal,3)],ink,1);
+    const tiny=pxWidth<17;
+    line([plus(dim[0],along,tiny?-7:0),plus(dim[1],along,tiny?7:0)],ink,1.25);
+    for(let j=0;j<2;j++){
+      const sign=(j===0?1:-1)*(tiny?-1:1);
+      const foot=plus(dim[j],along,sign*(tiny?3.4:4.4));
+      line([plus(foot,normal,1.8),dim[j],plus(foot,normal,-1.8)],ink,1.25);
+    }
+    const label = plus([(dim[0][0]+dim[1][0])/2,(dim[0][1]+dim[1][1])/2],normal,11);
+    c.font="italic bold 12px Georgia, serif";
+    c.textAlign="center"; c.textBaseline="middle";
+    const lx=clamp(label[0],12,w-12), ly=clamp(label[1],9,h-8);
+    c.lineWidth=3.6; c.strokeStyle="#f8f7ef"; c.strokeText("Δx",lx,ly);
+    c.fillStyle=ink; c.fillText("Δx",lx,ly);
+    c.restore();
+
+    // Undo scale and image roll to pick the true 2-D strip beneath a pointer.
+    function pick(px,py) {
+      if (!atStart) return null;
+      const dxPix=(px-ox)/s, dyPix=(py-oy)/s;
+      const x=(dxPix*ct+dyPix*st)/cy+LENGTH/2;
+      const height=dxPix*st-dyPix*ct;
+      if (x<0 || x>LENGTH || height<0 || height>radius(x)) return null;
+      return clamp(Math.floor(x/dx),0,n-1);
+    }
+    return {selectedX,selectedR,center:{x:center[0],y:center[1]},pick,
+      atEvent(e){const bounds=canvas.getBoundingClientRect();return pick((e.clientX-bounds.left)*w/bounds.width,(e.clientY-bounds.top)*h/bounds.height);}
+    };
+  };
+})();
+
+// Sweep a generating half-section about the existing cup axis.
+let sweep = {active:true, theta:0, playing:false, frame:0, origin:0};
+const secondsPerTurn = 8;
+function endOnView(theta, modelRadius){
+  const canvas=el('endView'), size=66;
+  const ratio=Math.min(3,devicePixelRatio||1), pixels=Math.round(size*ratio);
+  if(canvas.width!==pixels){canvas.width=pixels;canvas.height=pixels}
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(pixels/size,0,0,pixels/size,0,0);ctx.clearRect(0,0,size,size);
+  const x=size/2, y=size/2, r=26*modelRadius/5, start=-Math.PI/2, finish=start+theta*Math.PI/180;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='#fffaf3';ctx.fill();ctx.strokeStyle='#c6b6a6';ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.stroke();ctx.setLineDash([]);
+  if(theta>0){
+    ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r,start,finish);ctx.closePath();
+    ctx.fillStyle='#dea27c';ctx.fill();ctx.beginPath();ctx.arc(x,y,r,start,finish);
+    ctx.strokeStyle='#ab522f';ctx.stroke();
+  }
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r*Math.cos(finish),y+r*Math.sin(finish));
+  ctx.lineWidth=2.3;ctx.strokeStyle='#813d24';ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,2.1,0,Math.PI*2);ctx.fillStyle='#813d24';ctx.fill();
+}
+function sweepTickUI(){
+  const theta=sweep.theta, radians=theta*Math.PI/180;
+  const r=radius((state.index+.5)*LENGTH/state.n);
+  scene=drawSweep(el('cup'),{...state,theta});
+  endOnView(theta,r);
+  el('theta').value=String(theta);
+  const deg=theta===360?'360':Math.min(359,Math.floor(theta)).toString();
+  el('thetaVal').textContent=deg+'°';el('theta').setAttribute('aria-valuetext',deg+' 度');
+  const area=r*r*radians/2;
+  el('sectorArea').textContent=format(area);
+  el('sweptVolume').textContent=format(area*LENGTH/state.n);
+  el('colorKey').textContent=theta===0?'选中的小矩形':theta===360?'选中的圆柱薄片':'正在旋转的小块';
+  el('viewNote').textContent=theta===0?'点击色块可选片 · 左右拖动可转动视角':'拖动角度滑块可暂停观察 · 左右拖动可转动视角';
+  el('sweepNote').textContent=theta===0?'用橙色矩形近似选中的一段。它的宽是 Δx，高是中点处的半径 r。':theta===360?'矩形转成圆柱薄片。圆形端面积乘厚度 Δx，近似这一层杯形的体积。':'橙色小块的端面扫出扇形，两端面之间的距离始终是 Δx。';
+  el('spin').textContent=sweep.playing?'Ⅱ 暂停':theta>=360?'↻ 重新播放':theta>0?'▶ 继续旋转':'▶ 播放旋转';
+  el('toStack').hidden=theta<360;
+}
+function haltSweep(){
+  cancelAnimationFrame(sweep.frame);sweep.frame=0;sweep.playing=false;
+}
+function startOrPause(){
+  if(sweep.playing){haltSweep();sweepTickUI();return}
+  if(sweep.theta>=360)sweep.theta=0;
+  sweep.playing=true;
+  sweep.origin=performance.now()-sweep.theta/360*secondsPerTurn*1000;
+  function tick(now){
+    if(!sweep.active||!sweep.playing)return;
+    sweep.theta=Math.max(0,Math.min(360,(now-sweep.origin)*360/(secondsPerTurn*1000)));
+    if(sweep.theta>=360)haltSweep();
+    sweepTickUI();
+    if(sweep.playing)sweep.frame=requestAnimationFrame(tick);
+  }
+  sweep.frame=requestAnimationFrame(tick);
+}
+function setScene(mode){
+  haltSweep();stop();sweep.active=mode==='sweep';state.single=mode==='disk';redraw();
+}
+
+function integralVolume() {
+  // Term-wise integral of the square of the example radius polynomial.
+  let volume = 0;
+  for (let i=0;i<coeff.length;i++) {
+    for (let j=0;j<coeff.length;j++) {
+      const power = i+j+1;
+      volume += coeff[i]*coeff[j]*LENGTH**power / power;
+    }
+  }
+  return Math.PI*volume;
+}
+const exact=integralVolume();
+const format=(x,digits=3)=>x.toFixed(digits);
+function render(){
+  const {n,index,gap,angle,single}=state, dx=LENGTH/n, x=(index+.5)*dx;
+  const r=radius(x), a=Math.PI*r*r;
+  let total=0,partial=0;
+  for(let i=0;i<n;i++){
+    const v=Math.PI*radius((i+.5)*dx)**2*dx;
+    total+=v;
+    if(i<=index)partial+=v;
+  }
+  if(sweep.active){sweepTickUI()}
+  else scene=drawCup(el('cup'),{...state,showProfile:false,progress:animation==='idle'?null:index});
+  el('rotationStrip').hidden=el('angleControl').hidden=el('sectorCard').hidden=!sweep.active;
+  el('gapControl').hidden=sweep.active;
+  el('sceneTitle').textContent=sweep.active?'切块与旋转':'杯身切片';
+  if(!sweep.active) el('colorKey').textContent='当前圆盘';
+  el('sweepMode').setAttribute('aria-pressed',String(sweep.active));
+  drawProfile(el('profile'),state);
+  el('cup').setAttribute('aria-label', (sweep.active?'绕轴旋转动画':single?'单片放大':'完整圆盘组')+'，共 '+n+' 片，选中第 '+(index+1)+' 片，半径 '+format(r)+' cm。左右方向键选择切片，上下方向键转动视角。');
+  el('n').value=n;el('gap').value=Math.round(gap*100);el('sel').max=n;el('sel').value=index+1;
+  el('nVal').textContent=n+' 片';el('gapVal').textContent=Math.round(gap*100)+'%';
+  el('gap').disabled=single||n===1;el('gap').setAttribute('aria-valuetext','显示间距 '+Math.round(gap*100)+'%');
+  el('sliceVal').textContent=(index+1)+' / '+n;el('sel').setAttribute('aria-valuetext','第 '+(index+1)+' 片，共 '+n+' 片');
+  el('previous').disabled=index===0;el('next').disabled=index===n-1;
+  el('spanInfo').textContent='切片区间 ['+format(index*dx)+', '+format((index+1)*dx)+'] cm · 中点 '+format(x)+' cm';
+  el('rVal').textContent=format(r);el('dxVal').textContent=format(dx);el('aVal').textContent=format(a);el('sliceVol').textContent=format(a*dx);
+  const adding=animation!=='idle';
+  el('sumLabel').textContent=adding?'累加到第 '+(index+1)+' / '+n+' 片':n+' 片的中点和';
+  el('sumVal').textContent=format(adding?partial:total);
+  el('integral').textContent=format(exact);
+  const err=total-exact;
+  el('error').textContent='全体圆盘和比积分值'+(err>=0?'大 ':'小 ')+format(Math.abs(err))+' cm³';
+  el('bar').hidden=!adding;el('bar').firstElementChild.style.width=(index+1)/n*100+'%';
+  el('play').textContent=({idle:'▶ 逐片累加',playing:'Ⅱ 暂停',paused:'▶ 继续累加',done:'↻ 再算一次'})[animation];
+  el('stackMode').setAttribute('aria-pressed',String(!sweep.active&&!single));el('diskMode').setAttribute('aria-pressed',String(single));
+  if(!sweep.active) el('viewNote').textContent=single?'左右拖动转视角 · 滑块可换片':'点击选片 · 左右拖动转视角';
+}
+function redraw(){if(!renderRequest)renderRequest=requestAnimationFrame(()=>{renderRequest=0;render()})}
+function stop(){clearTimeout(timer);animation='idle'}
+function select(i){ stop();state.index=Math.max(0,Math.min(state.n-1,i));redraw() }
+function advance(){
+  if(animation!=='playing')return;
+  if(state.index===state.n-1){animation='done';redraw();return}
+  timer=setTimeout(()=>{state.index++;redraw();advance()},Math.max(125,Math.min(620,7200/state.n)));
+}
+el('play').addEventListener('click',()=>{
+  if(sweep.active){haltSweep();sweep.active=false;state.single=false}
+  if(animation==='playing'){clearTimeout(timer);animation='paused'}
+  else{if(animation!=='paused')state.index=0;state.single=false;animation='playing';advance()}
+  redraw();
+});
+el('n').oninput=e=>{const fraction=(state.index+.5)/state.n;stop();state.n=Number(e.target.value);state.index=Math.min(state.n-1,Math.floor(fraction*state.n));redraw()};
+el('gap').oninput=e=>{state.gap=Number(e.target.value)/100;redraw()};
+el('sel').oninput=e=>select(Number(e.target.value)-1);
+el('previous').onclick=()=>select(state.index-1);el('next').onclick=()=>select(state.index+1);
+el('stackMode').onclick=()=>setScene('stack');
+el('sweepMode').onclick=()=>setScene('sweep');
+el('toStack').onclick=()=>setScene('stack');
+el('spin').onclick=startOrPause;
+el('theta').oninput=e=>{haltSweep();sweep.theta=Number(e.target.value);sweepTickUI()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&sweep.playing){haltSweep();redraw()}});
+el('diskMode').onclick=()=>setScene('disk');
+el('resetView').onclick=()=>{state.angle=defaultAngle;state.gap=.44;redraw()};
+const clipAngle=a=>Math.min(72,Math.max(-72,a));
+const canvas=el('cup');
+canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,angle:state.angle,moved:false};
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const delta=e.clientX-drag.x;
+  if(Math.hypot(delta,e.clientY-drag.y)>5)drag.moved=true;
+  if(drag.moved){canvas.classList.add('drag');state.angle=clipAngle(drag.angle+delta*.32);redraw()}
+});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  if(e.type==='pointerup'&&!drag.moved&&typeof scene?.atEvent==='function'&&!state.single){const picked=scene.atEvent(e);if(picked!==null)select(picked)}
+  drag=null;canvas.classList.remove('drag');
+}
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('lostpointercapture',endDrag);
+canvas.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Home')state.angle=defaultAngle;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')select(state.index+(e.key==='ArrowLeft'?-1:1));
+  else if(e.key!=='Home')state.angle=clipAngle(state.angle+(e.key==='ArrowUp'?5:-5));
+  redraw();
+};
+el('openModel').onclick=()=>{if(sweep.playing){haltSweep();redraw()}el('model').showModal()};el('closeModel').onclick=()=>el('model').close();
+el('model').addEventListener('click',e=>{const box=el('model').getBoundingClientRect();if(e.target===el('model')&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))el('model').close()});
+new ResizeObserver(redraw).observe(document.querySelector('.layout'));
+window.addEventListener('resize',redraw);render();
+
+</script></body></html>
